@@ -465,6 +465,120 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
   }
 }
 
+
+/* v13 adjustments */
+.contacts a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.contacts a:hover,
+.contacts a:focus-visible {
+  color:var(--text);
+  text-decoration:underline;
+  outline:none;
+}
+
+.progress-shell {
+  padding-top:14px;
+  padding-bottom:14px;
+}
+
+.progress-meta {
+  display:none !important;
+}
+
+.progress-step {
+  border:0;
+  padding:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+
+.progress-step:hover .progress-label,
+.progress-step:focus-visible .progress-label {
+  border-color:var(--text);
+}
+
+.progress-step:focus-visible {
+  outline:2px solid var(--text);
+  outline-offset:4px;
+}
+
+.important-upload {
+  grid-column:1 / -1;
+  min-height:170px;
+  align-items:flex-start;
+  justify-content:center;
+}
+
+.important-upload .file-input {
+  display:none;
+}
+
+.upload-select-btn {
+  min-width:170px;
+  margin-top:4px;
+  border-color:#58d86b;
+  font-size:16px;
+  font-weight:400;
+}
+
+.upload-select-btn:hover,
+.upload-select-btn:focus-visible {
+  background:#f4fff5;
+  outline:none;
+}
+
+.upload-file-name {
+  margin-top:12px;
+  color:var(--muted);
+  font-size:12px;
+  overflow-wrap:anywhere;
+}
+
+.success-inner {
+  grid-template-rows:minmax(0,1fr) auto;
+}
+
+.success-main {
+  align-self:center;
+  display:grid;
+  justify-items:center;
+  gap:20px;
+}
+
+.success-return {
+  margin-top:2px;
+  align-self:auto;
+}
+
+.success-footnote {
+  align-self:end;
+  padding-bottom:2px;
+}
+
+@media (max-width:860px) {
+  .progress-shell {
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+
+  .important-upload {
+    min-height:155px;
+  }
+
+  .upload-select-btn {
+    width:min(100%, 210px);
+  }
+
+  .success-main {
+    gap:16px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -472,14 +586,14 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
   <header class="topbar">
     <div class="brand"><img class="brand-logo" src="logo.png" alt="РБК" /></div>
     <div class="top-actions">
-      <div class="contacts">specialists@rbc.ru<br />specialists.ru</div>
+      <div class="contacts"><a href="mailto:specialists@rbc.ru">specialists@rbc.ru</a><br /><a href="https://specialists.ru/" target="_blank" rel="noopener noreferrer">specialists.ru</a></div>
       <a class="download-btn" href="RBC_creative_brief.docx" download="РБК_Креативный_бриф.docx">Скачать Word-версию брифа</a>
     </div>
   </header>
 
   <section class="progress-shell" aria-label="Прогресс заполнения">
     <div style="width:100%;min-width:0">
-      <div class="progress-meta"><span id="stepText">Шаг 1 из 5</span><span id="percentText">0%</span></div>
+      
       <div class="progress" id="progress"></div>
     </div>
   </section>
@@ -649,6 +763,15 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
       <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
       <div class="file-name" aria-live="polite"></div>
     </article>
+          <article class="field important-upload" data-question>
+            <label for="importantFile">Важный файл весом до 5 Мб</label>
+            <div class="hint">(допустимые форматы: pdf, txt, docx, doc, rtf, ppt, pptx)</div>
+            <input class="file-input" id="importantFile" name="importantFile" type="file"
+              accept=".pdf,.txt,.docx,.doc,.rtf,.ppt,.pptx" />
+            <button class="btn upload-select-btn" type="button" data-file="importantFile">Выбрать</button>
+            <div class="upload-file-name" id="importantFileName" aria-live="polite">Файл не выбран</div>
+          </article>
+
         </div>
         <div class="page-actions"><button class="btn prev-btn" type="button">Назад</button><div class="mobile-question-meta"></div><div class="action-group"><button class="btn primary next-btn" type="button">Сохранить и отправить</button></div></div>
       </section>
@@ -660,11 +783,11 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
   <img class="success-logo" src="logo.png" alt="РБК" />
   <a class="download-btn success-download" href="RBC_creative_brief.docx" download="РБК_Креативный_бриф.docx">Скачать Word-версию брифа</a>
   <div class="success-inner">
-    <div class="success-message"><h2>Ура, мы получили ваш бриф и скоро с вами свяжемся</h2><p>Ответы сохранены. Эту страницу можно закрыть.</p></div>
-    <div class="success-footer">
+    <div class="success-main">
+      <div class="success-message"><h2>Ура, мы получили ваш бриф и скоро с вами свяжемся</h2><p>Ответы сохранены. Эту страницу можно закрыть.</p></div>
       <button class="btn primary success-return" id="returnToStart" type="button">Вернуться в начало</button>
-      <div class="success-footnote">Редакция оставляет за собой право отказать в размещении материала</div>
     </div>
+    <div class="success-footnote">Редакция оставляет за собой право отказать в размещении материала</div>
   </div>
 </section>
 <div class="toast" id="toast" role="status"></div>
@@ -674,8 +797,6 @@ const steps=['Начало','База проекта','Продукт','Пози
 const pages=[...document.querySelectorAll('.page')];
 const form=document.getElementById('briefForm');
 const progress=document.getElementById('progress');
-const stepText=document.getElementById('stepText');
-const percentText=document.getElementById('percentText');
 const successScreen=document.getElementById('successScreen');
 const returnToStart=document.getElementById('returnToStart');
 const toast=document.getElementById('toast');
@@ -683,13 +804,17 @@ let currentPage=0;
 function renderProgress(){
   progress.innerHTML='';
   steps.forEach((label,i)=>{
-    const item=document.createElement('div');
+    const item=document.createElement('button');
+    item.type='button';
     item.className='progress-step '+(i<currentPage?'done':i===currentPage?'active':'');
+    item.setAttribute('aria-label','Перейти к разделу: '+label);
     item.innerHTML=`<span class="progress-label">${label}</span><span class="progress-dot">${i+1}</span>`;
+    item.addEventListener('click',()=>{
+      saveDraft();
+      showPage(i);
+    });
     progress.appendChild(item);
   });
-  stepText.textContent=`Шаг ${currentPage+1} из ${steps.length}`;
-  percentText.textContent=`${Math.round(currentPage/(steps.length-1)*100)}%`;
 }
 function showPage(index){
   currentPage=Math.max(0,Math.min(index,pages.length-1));
@@ -725,10 +850,24 @@ returnToStart.addEventListener('click',()=>{
   showPage(0);
 });
 form.addEventListener('input',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(saveDraft,250);});
-document.querySelectorAll('.attach-btn').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.file).click()));
+document.querySelectorAll('.attach-btn, .upload-select-btn').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.file).click()));
 document.querySelectorAll('.file-input').forEach(input=>input.addEventListener('change',()=>{
-  const field=input.closest('.field');const label=field.querySelector('.file-name');
-  if(input.files&&input.files[0]){label.textContent=input.files[0].name;showToast('Файл выбран: '+input.files[0].name);}
+  if(!input.files||!input.files[0])return;
+  const file=input.files[0];
+  const field=input.closest('.field');
+  const standardLabel=field.querySelector('.file-name');
+  const importantLabel=field.querySelector('.upload-file-name');
+
+  if(input.id==='importantFile' && file.size>5*1024*1024){
+    input.value='';
+    if(importantLabel)importantLabel.textContent='Файл превышает допустимый размер 5 Мб';
+    showToast('Файл превышает 5 Мб');
+    return;
+  }
+
+  if(standardLabel)standardLabel.textContent=file.name;
+  if(importantLabel)importantLabel.textContent=file.name;
+  showToast('Файл выбран: '+file.name);
 }));
 document.querySelectorAll('.mic-btn').forEach(btn=>btn.addEventListener('click',()=>showToast('Голосовой ввод отмечен в прототипе')));
 loadDraft();renderProgress();
