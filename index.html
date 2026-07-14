@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Креативный бриф — адаптивный прототип v4</title>
+<style>
+:root {
+  --bg:#eeeeee; --panel:#fff; --text:#171717; --muted:#6f6f6f; --line:#d3d3d3;
+  --header-h:58px; --progress-h:74px; --gap:14px;
+}
+* { box-sizing:border-box; }
+html, body { width:100%; min-height:100%; margin:0; overflow-x:hidden; overflow-y:auto; }
+body { font-family:Arial,Helvetica,sans-serif; color:var(--text); background:var(--bg); }
+button, input, textarea { font:inherit; }
+button { -webkit-tap-highlight-color:transparent; }
+.app { width:100%; min-height:100dvh; min-width:0; overflow-x:hidden; }
+.topbar { min-height:var(--header-h); display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 clamp(14px,3vw,36px); background:var(--panel); border-bottom:1px solid var(--line); min-width:0; }
+.brand { display:flex; align-items:center; min-width:0; flex:0 0 auto; }
+.brand-logo { display:block; width:72px; height:23px; object-fit:contain; }
+.top-actions { display:flex; align-items:center; justify-content:flex-end; gap:16px; min-width:0; }
+.download-btn { min-height:38px; display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--text); background:#fff; color:var(--text); padding:8px 13px; font-size:12px; line-height:1.2; font-weight:700; text-decoration:none; text-align:center; white-space:nowrap; }
+.download-btn:hover,.download-btn:focus-visible { background:var(--text); color:#fff; outline:none; }
+.success-logo { position:absolute; top:20px; left:24px; width:72px; height:23px; object-fit:contain; }
+.success-download { position:absolute; top:16px; right:24px; }
+.brand-mark { width:30px; height:30px; flex:0 0 auto; border:3px solid var(--text); position:relative; }
+.brand-mark::after { content:""; position:absolute; inset:4px; border-left:3px solid var(--text); transform:skew(-35deg); }
+.contacts { color:var(--muted); font-size:12px; line-height:1.35; text-align:right; white-space:nowrap; }
+.progress-shell { min-height:var(--progress-h); background:var(--panel); padding:10px clamp(14px,3vw,36px) 11px; border-bottom:1px solid var(--line); min-width:0; }
+.progress-meta { display:flex; justify-content:space-between; color:var(--muted); font-size:24px; margin-bottom:12px; }
+.progress { position:relative; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; min-width:0; }
+.progress::before { content:""; position:absolute; left:10%; right:10%; top:20px; height:2px; background:var(--line); z-index:0; }
+.progress-step { position:relative; z-index:1; display:grid; grid-template-rows:40px auto; justify-items:center; align-items:start; gap:10px; min-width:0; text-align:center; }
+.progress-dot { width:40px; height:40px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; font-size:18px; font-weight:700; background:#fff; }
+.progress-label { font-size:22px; color:var(--muted); line-height:1.15; max-width:180px; }
+.progress-step.done .progress-dot,.progress-step.active .progress-dot { background:var(--text); color:#fff; border-color:var(--text); }
+.progress-step.done .progress-label,.progress-step.active .progress-label { color:var(--text); font-weight:700; }
+.viewport { min-width:0; padding:var(--gap); overflow:visible; }
+.brief-form { width:100%; min-width:0; }
+.page { width:100%; min-width:0; min-height:calc(100dvh - var(--header-h) - var(--progress-h) - (var(--gap) * 2)); background:var(--panel); border:1px solid var(--line); display:none; overflow:visible; }
+.page.active { display:grid; }
+.page.form-page { grid-template-rows:auto auto auto; align-content:start; padding:clamp(14px,2.4vw,28px); gap:clamp(12px,1.5vh,18px); }
+.section-head { display:flex; justify-content:space-between; align-items:flex-end; gap:18px; border-bottom:3px solid var(--text); padding-bottom:10px; min-width:0; }
+.section-number { font-size:12px; font-weight:700; letter-spacing:.12em; }
+.section-title { font-size:clamp(15px,2vw,22px); font-weight:700; letter-spacing:.075em; text-transform:uppercase; text-align:right; line-height:1.05; }
+.fields { min-width:0; min-height:0; display:grid; gap:clamp(8px,1.2vw,14px); }
+.fields.base { grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+.fields.product { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+.fields.positioning { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:minmax(0,1fr); }
+.fields.final { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:minmax(0,1fr); }
+.span-2 { grid-column:span 2; }
+.field { position:relative; min-width:0; min-height:0; border:1px solid var(--line); padding:clamp(10px,1.25vw,17px); display:flex; flex-direction:column; overflow:visible; background:#fff; }
+.field label { flex:0 0 auto; display:block; font-size:clamp(10px,1.1vw,14px); line-height:1.15; font-weight:700; letter-spacing:.035em; text-transform:uppercase; margin-bottom:5px; }
+.hint { flex:0 0 auto; font-size:clamp(9px,.95vw,12px); line-height:1.2; color:var(--muted); margin-bottom:7px; }
+.field input,.field textarea { width:100%; flex:1 1 auto; min-height:44px; border:1px solid #bdbdbd; background:#fff; color:var(--text); padding:9px 10px; outline:none; resize:none; border-radius:0; }
+.field input:focus,.field textarea:focus { border-color:var(--text); box-shadow:0 0 0 1px var(--text); }
+.field.has-tools input,.field.has-tools textarea { padding-right:84px; padding-bottom:38px; }
+.field-tools { position:absolute; right:clamp(8px,1vw,13px); bottom:clamp(8px,1vw,13px); display:flex; gap:6px; align-items:center; z-index:3; }
+.icon-btn { width:32px; height:32px; padding:0; border:1px solid #a9a9a9; border-radius:50%; background:#fff; color:var(--text); display:grid; place-items:center; cursor:pointer; position:relative; }
+.icon-btn:hover,.icon-btn:focus-visible { background:var(--text); color:#fff; border-color:var(--text); outline:none; }
+.icon-btn svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.icon-btn::after { content:attr(data-tooltip); position:absolute; right:0; bottom:calc(100% + 8px); width:max-content; max-width:230px; padding:7px 9px; background:var(--text); color:#fff; font-size:11px; font-weight:400; line-height:1.2; white-space:nowrap; opacity:0; visibility:hidden; transform:translateY(3px); transition:.15s ease; pointer-events:none; z-index:20; }
+.icon-btn:hover::after,.icon-btn:focus-visible::after { opacity:1; visibility:visible; transform:none; }
+.file-input { display:none; }
+.file-name { position:absolute; left:12px; bottom:10px; max-width:calc(100% - 100px); color:var(--muted); font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.page-actions { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; border-top:1px solid var(--line); padding-top:10px; min-width:0; }
+.action-group { display:flex; align-items:center; gap:10px; justify-self:end; min-width:0; }
+.save-state { color:var(--muted); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.btn { min-height:40px; border:1px solid var(--text); background:#fff; color:var(--text); padding:9px 15px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.btn.primary { background:var(--text); color:#fff; }
+.mobile-question-meta { display:none; color:var(--muted); font-size:11px; text-align:center; }
+.notice-inline { color:var(--muted); font-size:10px; line-height:1.25; text-align:center; min-width:0; }
+.intro-page { grid-template-rows:minmax(0,1fr) auto; padding:clamp(18px,4vw,48px); gap:18px; }
+.intro-content { min-height:0; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(250px,.75fr); gap:clamp(20px,4vw,56px); align-items:center; }
+.eyebrow { color:var(--muted); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:10px; }
+h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-spacing:-.05em; }
+.lead { max-width:760px; color:#434343; font-size:clamp(15px,1.55vw,21px); line-height:1.42; }
+.intro-card { border:1px solid var(--line); background:#fafafa; padding:clamp(16px,2vw,26px); }
+.intro-card h2 { margin:0 0 10px; font-size:18px; }
+.intro-card p { margin:8px 0; color:var(--muted); font-size:13px; line-height:1.35; }
+.intro-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid var(--line); padding-top:12px; }
+.success { position:fixed; inset:0; z-index:100; display:none; background:#fff; padding:24px; text-align:center; }
+.success.visible { display:block; }
+.success-inner { width:100%; height:100%; min-height:0; display:grid; grid-template-rows:minmax(0,1fr) auto; justify-items:center; gap:24px; }
+.success-message { align-self:center; }
+.success h2 { max-width:640px; margin:0; font-size:clamp(18px,3vw,39px); line-height:1.15; letter-spacing:-.03em; }
+.success p { margin:14px 0 0; color:var(--muted); font-size:15px; }
+.success-footer { align-self:end; display:grid; justify-items:center; gap:14px; }
+.success-footnote { color:var(--muted); font-size:11px; line-height:1.35; }
+.success-return { align-self:end; min-width:220px; }
+.toast { position:fixed; left:50%; bottom:20px; transform:translate(-50%,14px); z-index:120; background:var(--text); color:#fff; padding:10px 14px; font-size:12px; opacity:0; pointer-events:none; transition:.18s ease; white-space:nowrap; max-width:calc(100vw - 24px); overflow:hidden; text-overflow:ellipsis; }
+.toast.show { opacity:1; transform:translate(-50%,0); }
+
+@media (max-width:860px) {
+  :root { --header-h:48px; --progress-h:62px; --gap:8px; }
+  .topbar { padding:7px 12px; min-height:58px; }
+  .contacts { display:none; }
+  .brand-logo { width:64px; height:auto; }
+  .top-actions { gap:8px; }
+  .download-btn { min-height:36px; padding:7px 10px; font-size:11px; white-space:normal; max-width:190px; }
+  .success-logo { top:16px; left:16px; width:64px; height:auto; }
+  .success-download { top:10px; right:12px; max-width:180px; }
+  .progress-shell { padding:7px 12px 8px; }
+  .progress-meta { margin-bottom:8px; font-size:16px; }
+  .progress::before { top:15px; left:10%; right:10%; }
+  .progress-label { display:none; }
+  .progress-step { grid-template-rows:30px; gap:0; }
+  .progress-dot { width:30px; height:30px; font-size:14px; }
+
+  .page.form-page {
+    padding:12px;
+    gap:12px;
+  }
+
+  .section-head { padding-bottom:8px; }
+  .section-title { font-size:14px; }
+
+  .fields.base,
+  .fields.product,
+  .fields.positioning,
+  .fields.final {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:none;
+    gap:10px;
+  }
+
+  .span-2 { grid-column:auto; }
+
+  .field,
+  .field.mobile-current {
+    display:flex;
+    width:100%;
+    min-height:170px;
+    padding:14px;
+  }
+
+  .field:has(input[type="text"]) {
+    min-height:132px;
+  }
+
+  .field label { font-size:13px; }
+  .hint { font-size:11px; }
+  .field input,
+  .field textarea {
+    font-size:16px;
+    min-height:96px;
+    resize:vertical;
+  }
+
+  .field input[type="text"] {
+    min-height:44px;
+    flex:0 0 auto;
+  }
+
+  .page-actions {
+    grid-template-columns:auto minmax(0,1fr);
+    align-items:center;
+    padding-top:10px;
+  }
+
+  .mobile-question-meta { display:none; }
+  .action-group {
+    display:flex;
+    justify-self:end;
+  }
+
+  .save-state { display:none; }
+  .notice-inline { display:none; }
+  .btn { min-height:40px; padding:9px 12px; font-size:12px; }
+
+  .intro-page { padding:16px; gap:12px; }
+  .intro-content {
+    grid-template-columns:1fr;
+    align-content:start;
+    gap:14px;
+  }
+  h1 { font-size:clamp(42px,14vw,76px); margin-bottom:12px; }
+  .lead { font-size:14px; line-height:1.35; }
+  .intro-card { padding:13px; }
+  .intro-card h2 { font-size:15px; }
+  .intro-card p { font-size:11px; margin:5px 0; }
+  .intro-actions .save-state { display:block; max-width:45%; }
+}
+
+@media (max-width:520px) {
+  .page-actions {
+    grid-template-columns:1fr;
+  }
+
+  .page-actions > .btn,
+  .action-group,
+  .action-group .btn {
+    width:100%;
+  }
+
+  .action-group {
+    justify-self:stretch;
+  }
+
+  .intro-actions {
+    align-items:center;
+    flex-direction:column;
+  }
+
+  .intro-actions .save-state {
+    max-width:none;
+  }
+
+  .intro-actions .btn {
+    width:100%;
+  }
+}
+
+@media (max-height:470px) {
+  :root { --header-h:42px; --progress-h:50px; --gap:5px; }
+  .progress-meta { display:none; }
+  .progress-shell { display:flex; align-items:center; padding:5px 10px; }
+  .progress { width:100%; }
+  .progress::before { top:15px; left:10%; right:10%; }
+  .page.form-page { padding:9px; gap:9px; }
+  .section-head { padding-bottom:5px; }
+  .field { padding:12px; }
+  .field-tools { right:8px; bottom:8px; }
+  .icon-btn { width:30px; height:30px; }
+  .page-actions { padding-top:7px; }
+  .intro-page { padding:12px; }
+  .intro-content { grid-template-columns:1fr; gap:12px; }
+  h1 { font-size:42px; }
+  .lead { font-size:12px; }
+}
+
+@media (max-width:420px) {
+  .topbar { gap:8px; }
+  .brand-logo { width:58px; }
+  .download-btn { max-width:164px; padding:7px 8px; font-size:10px; }
+  .success-logo { width:58px; top:14px; left:12px; }
+  .success-download { right:10px; max-width:160px; }
+}
+
+
+/* Timeline layout fix */
+.progress-meta {
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.progress {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+
+.progress::before {
+  content:none;
+}
+
+.progress-step {
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-rows:40px auto;
+  justify-items:center;
+  align-items:start;
+  gap:8px;
+  min-width:0;
+  text-align:center;
+}
+
+.progress-step:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  top:19px;
+  left:calc(50% + 22px);
+  width:calc(100% - 44px);
+  height:2px;
+  background:var(--line);
+  z-index:0;
+}
+
+.progress-dot {
+  position:relative;
+  z-index:1;
+  width:40px;
+  height:40px;
+  flex:none;
+  border:1px solid var(--line);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  font-size:16px;
+  font-weight:700;
+}
+
+.progress-label {
+  order:initial;
+  display:block;
+  width:100%;
+  max-width:none;
+  padding:0 8px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.15;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+}
+
+.progress-step.done .progress-dot,
+.progress-step.active .progress-dot {
+  background:var(--text);
+  color:#fff;
+  border-color:var(--text);
+}
+
+.progress-step.done .progress-label,
+.progress-step.active .progress-label {
+  color:var(--text);
+  font-weight:700;
+}
+
+@media (max-width:860px) {
+  .progress-meta {
+    margin-bottom:6px;
+    font-size:12px;
+  }
+
+  .progress-step {
+    grid-template-rows:30px;
+    gap:0;
+  }
+
+  .progress-step:not(:last-child)::after {
+    top:14px;
+    left:calc(50% + 17px);
+    width:calc(100% - 34px);
+  }
+
+  .progress-dot {
+    width:30px;
+    height:30px;
+    font-size:13px;
+  }
+
+  .progress-label {
+    display:none;
+  }
+}
+
+
+/* Timeline v12: words and connecting lines share one axis */
+.progress {
+  --node-width: clamp(118px, 15vw, 190px);
+  display:grid;
+  grid-template-columns:repeat(5, minmax(0, 1fr));
+  gap:0;
+  width:100%;
+  min-width:0;
+}
+
+.progress::before {
+  content:none;
+}
+
+.progress-step {
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  min-height:46px;
+  text-align:center;
+}
+
+.progress-step:not(:last-child)::after {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:50%;
+  left:calc(50% + (var(--node-width) / 2));
+  width:calc(100% - var(--node-width));
+  height:2px;
+  background:var(--line);
+  transform:translateY(-50%);
+}
+
+.progress-label {
+  position:relative;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:var(--node-width);
+  min-height:44px;
+  padding:7px 10px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--muted);
+  font-size:clamp(12px, 1.25vw, 16px);
+  font-weight:600;
+  line-height:1.1;
+  white-space:normal;
+  overflow:visible;
+  text-overflow:clip;
+}
+
+.progress-dot {
+  display:none;
+}
+
+.progress-step.done .progress-label,
+.progress-step.active .progress-label {
+  background:var(--text);
+  color:#fff;
+  border-color:var(--text);
+  font-weight:700;
+}
+
+@media (max-width:860px) {
+  .progress {
+    --node-width:30px;
+  }
+
+  .progress-step {
+    min-height:30px;
+  }
+
+  .progress-label {
+    display:none;
+  }
+
+  .progress-dot {
+    position:relative;
+    z-index:2;
+    display:grid;
+    place-items:center;
+    width:30px;
+    height:30px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:#fff;
+    color:var(--muted);
+    font-size:13px;
+    font-weight:700;
+  }
+
+  .progress-step:not(:last-child)::after {
+    top:50%;
+    left:calc(50% + 15px);
+    width:calc(100% - 30px);
+  }
+
+  .progress-step.done .progress-dot,
+  .progress-step.active .progress-dot {
+    background:var(--text);
+    color:#fff;
+    border-color:var(--text);
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand"><img class="brand-logo" src="logo.png" alt="РБК" /></div>
+    <div class="top-actions">
+      <div class="contacts">specialists@rbc.ru<br />specialists.ru</div>
+      <a class="download-btn" href="RBC_creative_brief.docx" download="РБК_Креативный_бриф.docx">Скачать Word-версию брифа</a>
+    </div>
+  </header>
+
+  <section class="progress-shell" aria-label="Прогресс заполнения">
+    <div style="width:100%;min-width:0">
+      <div class="progress-meta"><span id="stepText">Шаг 1 из 5</span><span id="percentText">0%</span></div>
+      <div class="progress" id="progress"></div>
+    </div>
+  </section>
+
+  <main class="viewport">
+    <form class="brief-form" id="briefForm">
+      <section class="page intro-page active" data-page="0">
+        <div class="intro-content">
+          <div>
+            <div class="eyebrow">2026 · Онлайн-форма</div>
+            <h1>Креативный<br />бриф</h1>
+            <div class="lead"><strong>Привет! На связи команда РБК.</strong><br /><br />Мы подготовили этот бриф, чтобы быстрее разобраться в запросе и предложить спецпроект, который эффективно сработает на цели вашего бизнеса. Пожалуйста, заполните бриф как можно подробнее. Чем больше контекста будет на старте, тем точнее мы поймём, какой результат для вас важен, и тем сильнее будет итоговое решение.</div>
+          </div>
+          <aside class="intro-card">
+            <h2>Перед началом</h2>
+            <p><strong>1.</strong> Заполнение займет 10–15 минут</p>
+            <p><strong>2.</strong> Для удобства в отдельных полях можно прикреплять материалы или использовать голосовой ввод</p>
+            <p><strong>3.</strong> По завершению бриф придет к нам на электронную почту и сохранится на вашем компьютере</p>
+          </aside>
+        </div>
+        <div class="intro-actions" style="justify-content:center;"><button class="btn primary" type="button" data-start>Начать заполнение</button></div>
+      </section>
+
+      <section class="page form-page" data-page="1">
+        <div class="section-head"><span class="section-number">01</span><span class="section-title">База проекта</span></div>
+        <div class="fields base">
+          <article class="field  has-tools" data-question>
+      <label for="brand">Бренд, компания</label>
+      <div class="hint">Название, ссылка на сайт, соцсети</div>
+      <textarea id="brand" name="brand"></textarea>
+      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="brandFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
+        <input class="file-input" id="brandFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="productShort">Продукт или услуга</label>
+      <div class="hint">Что продвигаем в проекте? Ссылки на продукт</div>
+      <textarea id="productShort" name="productShort"></textarea>
+      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="productShortFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
+        <input class="file-input" id="productShortFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field span-2 has-tools" data-question>
+      <label for="tasks">Задачи проекта</label>
+      <div class="hint">Какое сообщение хотите донести? Как должно измениться восприятие бренда?</div>
+      <textarea id="tasks" name="tasks"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field " data-question>
+      <label for="placement">Размещение проекта</label>
+      <div class="hint">Диджитал, ТВ, радио, соцсети, мероприятие, 360</div>
+      <input id="placement" name="placement" type="text" />
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field " data-question>
+      <label for="budget">Бюджет</label>
+      <div class="hint">Сколько готовы вложить? Поделитесь вилкой</div>
+      <input id="budget" name="budget" type="text" />
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field " data-question>
+      <label for="deadline">Когда должен выйти проект</label>
+      <div class="hint">Дедлайн или окно запуска</div>
+      <input id="deadline" name="deadline" type="text" />
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field " data-question>
+      <label for="recipient">Кому отправить предложение</label>
+      <div class="hint">Имя, должность, e-mail</div>
+      <input id="recipient" name="recipient" type="text" />
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+        </div>
+        <div class="page-actions"><button class="btn prev-btn" type="button">Назад</button><div class="mobile-question-meta"></div><div class="action-group"><button class="btn primary next-btn" type="button">Сохранить и продолжить</button></div></div>
+      </section>
+
+      <section class="page form-page" data-page="2">
+        <div class="section-head"><span class="section-number">02</span><span class="section-title">Продукт</span></div>
+        <div class="fields product">
+          <article class="field  has-tools" data-question>
+      <label for="productDetails">Детальнее про продукт</label>
+      <div class="hint">УТП, чем выделяетесь на рынке</div>
+      <textarea id="productDetails" name="productDetails"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="audience">Идеальный представитель ЦА</label>
+      <div class="hint">Социальные и потребительские особенности</div>
+      <textarea id="audience" name="audience"></textarea>
+      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="audienceFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
+        <input class="file-input" id="audienceFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="competitors">Кто ваши конкуренты</label>
+      <div class="hint">Компании и продукты</div>
+      <textarea id="competitors" name="competitors"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="facts">Фактура для проекта</label>
+      <div class="hint">Цифры, исследования, производство, экспертиза, люди</div>
+      <textarea id="facts" name="facts"></textarea>
+      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="factsFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
+        <input class="file-input" id="factsFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+        </div>
+        <div class="page-actions"><button class="btn prev-btn" type="button">Назад</button><div class="mobile-question-meta"></div><div class="action-group"><button class="btn primary next-btn" type="button">Сохранить и продолжить</button></div></div>
+      </section>
+
+      <section class="page form-page" data-page="3">
+        <div class="section-head"><span class="section-number">03</span><span class="section-title">Позиционирование</span></div>
+        <div class="fields positioning">
+          <article class="field has-tools" data-question>
+      <label for="truth">Какая правда о вашем продукте недооценена — и пора её громко сказать</label>
+      <textarea id="truth" name="truth"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="dreamComment">Какой комментарий под проектом вы мечтаете прочитать</label>
+      
+      <textarea id="dreamComment" name="dreamComment"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="restrictions">Чего не должно быть в идеях</label>
+      <div class="hint">Темы и термины, которых следует избегать</div>
+      <textarea id="restrictions" name="restrictions"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+        </div>
+        <div class="page-actions"><button class="btn prev-btn" type="button">Назад</button><div class="mobile-question-meta"></div><div class="action-group"><button class="btn primary next-btn" type="button">Сохранить и продолжить</button></div></div>
+      </section>
+
+      <section class="page form-page" data-page="4">
+        <div class="section-head"><span class="section-number">04</span><span class="section-title">Дополнительно</span></div>
+        <div class="fields final">
+          <article class="field " data-question>
+      <label for="references">Ссылки на проекты, которые вам нравятся</label>
+      <div class="hint">Российские или иностранные референсы</div>
+      <textarea id="references" name="references"></textarea>
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field " data-question>
+      <label for="decisionMaker">Кто принимает финальное решение и по какому критерию он скажет «да»?</label>
+      
+      <textarea id="decisionMaker" name="decisionMaker"></textarea>
+      
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+          <article class="field  has-tools" data-question>
+      <label for="notes">Важные уточнения</label>
+      <div class="hint">Добавьте всё, что считаете нужным лично от вас</div>
+      <textarea id="notes" name="notes"></textarea>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="file-name" aria-live="polite"></div>
+    </article>
+        </div>
+        <div class="page-actions"><button class="btn prev-btn" type="button">Назад</button><div class="mobile-question-meta"></div><div class="action-group"><button class="btn primary next-btn" type="button">Сохранить и отправить</button></div></div>
+      </section>
+    </form>
+  </main>
+</div>
+
+<section class="success" id="successScreen" aria-live="polite">
+  <img class="success-logo" src="logo.png" alt="РБК" />
+  <a class="download-btn success-download" href="RBC_creative_brief.docx" download="РБК_Креативный_бриф.docx">Скачать Word-версию брифа</a>
+  <div class="success-inner">
+    <div class="success-message"><h2>Ура, мы получили ваш бриф и скоро с вами свяжемся</h2><p>Ответы сохранены. Эту страницу можно закрыть.</p></div>
+    <div class="success-footer">
+      <button class="btn primary success-return" id="returnToStart" type="button">Вернуться в начало</button>
+      <div class="success-footnote">Редакция оставляет за собой право отказать в размещении материала</div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const steps=['Начало','База проекта','Продукт','Позиционирование','Дополнительно'];
+const pages=[...document.querySelectorAll('.page')];
+const form=document.getElementById('briefForm');
+const progress=document.getElementById('progress');
+const stepText=document.getElementById('stepText');
+const percentText=document.getElementById('percentText');
+const successScreen=document.getElementById('successScreen');
+const returnToStart=document.getElementById('returnToStart');
+const toast=document.getElementById('toast');
+let currentPage=0;
+function renderProgress(){
+  progress.innerHTML='';
+  steps.forEach((label,i)=>{
+    const item=document.createElement('div');
+    item.className='progress-step '+(i<currentPage?'done':i===currentPage?'active':'');
+    item.innerHTML=`<span class="progress-label">${label}</span><span class="progress-dot">${i+1}</span>`;
+    progress.appendChild(item);
+  });
+  stepText.textContent=`Шаг ${currentPage+1} из ${steps.length}`;
+  percentText.textContent=`${Math.round(currentPage/(steps.length-1)*100)}%`;
+}
+function showPage(index){
+  currentPage=Math.max(0,Math.min(index,pages.length-1));
+  pages.forEach((p,i)=>p.classList.toggle('active',i===currentPage));
+  renderProgress();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function saveDraft(){
+  try { localStorage.setItem('rbcCreativeBriefDraftV3',JSON.stringify(Object.fromEntries(new FormData(form).entries()))); } catch(e) {}
+}
+function loadDraft(){
+  let raw=null; try { raw=localStorage.getItem('rbcCreativeBriefDraftV3'); } catch(e) { return; }
+  if(!raw)return;
+  try{const data=JSON.parse(raw);Object.entries(data).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v;});}catch(e){}
+}
+function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),1800);}
+
+document.querySelector('[data-start]').addEventListener('click',()=>showPage(1));
+document.querySelectorAll('.prev-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  showPage(currentPage-1);
+}));
+document.querySelectorAll('.next-btn').forEach(btn=>btn.addEventListener('click',()=>{
+  saveDraft();
+  if(currentPage===pages.length-1){
+    successScreen.classList.add('visible');
+    return;
+  }
+  showPage(currentPage+1);
+}));
+let saveTimer;
+returnToStart.addEventListener('click',()=>{
+  successScreen.classList.remove('visible');
+  showPage(0);
+});
+form.addEventListener('input',()=>{clearTimeout(saveTimer);saveTimer=setTimeout(saveDraft,250);});
+document.querySelectorAll('.attach-btn').forEach(btn=>btn.addEventListener('click',()=>document.getElementById(btn.dataset.file).click()));
+document.querySelectorAll('.file-input').forEach(input=>input.addEventListener('change',()=>{
+  const field=input.closest('.field');const label=field.querySelector('.file-name');
+  if(input.files&&input.files[0]){label.textContent=input.files[0].name;showToast('Файл выбран: '+input.files[0].name);}
+}));
+document.querySelectorAll('.mic-btn').forEach(btn=>btn.addEventListener('click',()=>showToast('Голосовой ввод отмечен в прототипе')));
+loadDraft();renderProgress();
+</script>
+</body>
+</html>
