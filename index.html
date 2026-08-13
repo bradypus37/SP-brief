@@ -579,6 +579,797 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
   }
 }
 
+
+/* v14 — visual language inspired by brief.specialists.ru */
+:root {
+  --ref-green:#15b77e;
+  --ref-green-dark:#0d9665;
+  --ref-black:#0b0b0b;
+  --ref-gray:#777;
+  --ref-line:#d9d9d9;
+  --ref-soft:#f7f7f7;
+}
+
+html, body {
+  background:#fff;
+}
+
+body {
+  color:var(--ref-black);
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.app {
+  background:#fff;
+}
+
+.topbar {
+  min-height:78px;
+  padding:16px clamp(20px,4vw,64px);
+  background:#fff;
+  border-bottom:0;
+}
+
+.brand-logo {
+  width:72px;
+  height:auto;
+}
+
+.top-actions {
+  gap:24px;
+}
+
+.contacts {
+  color:var(--ref-black);
+  font-size:13px;
+  line-height:1.5;
+}
+
+.contacts a {
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+}
+
+.contacts a:hover,
+.contacts a:focus-visible {
+  color:var(--ref-green-dark);
+  text-decoration:none;
+  border-bottom-color:var(--ref-green-dark);
+}
+
+.download-btn {
+  min-height:42px;
+  border:1px solid var(--ref-green);
+  border-radius:3px;
+  padding:10px 16px;
+  background:#fff;
+  color:var(--ref-black);
+  font-size:13px;
+  font-weight:400;
+}
+
+.download-btn:hover,
+.download-btn:focus-visible {
+  background:var(--ref-green);
+  color:#fff;
+}
+
+.progress-shell {
+  padding:18px clamp(20px,4vw,64px) 22px;
+  border-top:1px solid #eee;
+  border-bottom:1px solid #eee;
+  background:#fff;
+}
+
+.progress {
+  max-width:1180px;
+  margin:0 auto;
+}
+
+.progress-step {
+  min-height:42px;
+}
+
+.progress-label {
+  min-height:40px;
+  border:0;
+  border-radius:0;
+  padding:9px 12px;
+  background:#fff;
+  color:#777;
+  font-size:14px;
+  font-weight:700;
+}
+
+.progress-step:not(:last-child)::after {
+  background:#cfcfcf;
+  height:1px;
+}
+
+.progress-step.done .progress-label,
+.progress-step.active .progress-label {
+  background:#fff;
+  color:var(--ref-black);
+  border:0;
+}
+
+.progress-step.active .progress-label {
+  color:var(--ref-green-dark);
+}
+
+.progress-step:hover .progress-label,
+.progress-step:focus-visible .progress-label {
+  color:var(--ref-green-dark);
+  border:0;
+}
+
+.viewport {
+  max-width:1240px;
+  margin:0 auto;
+  padding:30px clamp(20px,4vw,48px) 80px;
+}
+
+.page {
+  min-height:auto;
+  border:0;
+  background:#fff;
+}
+
+.page.form-page {
+  padding:0;
+  gap:30px;
+}
+
+.section-head {
+  border-bottom:0;
+  padding:18px 0 12px;
+  align-items:flex-start;
+}
+
+.section-number {
+  color:var(--ref-green);
+  font-size:14px;
+  letter-spacing:0;
+}
+
+.section-title {
+  max-width:720px;
+  color:var(--ref-black);
+  font-size:clamp(28px,3.2vw,46px);
+  line-height:.96;
+  letter-spacing:-.035em;
+  text-transform:none;
+  text-align:right;
+}
+
+.fields {
+  gap:0 42px;
+}
+
+.fields.base,
+.fields.product {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:none;
+}
+
+.fields.positioning,
+.fields.final {
+  grid-template-columns:1fr;
+  grid-template-rows:none;
+}
+
+.span-2 {
+  grid-column:1 / -1;
+}
+
+.field {
+  min-height:auto;
+  padding:24px 0 30px;
+  border:0;
+  border-top:1px solid var(--ref-line);
+  background:#fff;
+  overflow:visible;
+}
+
+.field label {
+  margin-bottom:7px;
+  color:var(--ref-black);
+  font-size:clamp(16px,1.45vw,21px);
+  line-height:1.1;
+  letter-spacing:-.015em;
+  text-transform:none;
+}
+
+.hint {
+  margin-bottom:13px;
+  color:#5f5f5f;
+  font-size:13px;
+  line-height:1.35;
+}
+
+.field input,
+.field textarea {
+  min-height:50px;
+  border:1px solid #d5d5d5;
+  border-radius:5px;
+  padding:13px 14px;
+  background:#fff;
+  color:var(--ref-black);
+  font-size:15px;
+  resize:vertical;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+
+.field textarea {
+  min-height:126px;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color:var(--ref-green);
+  box-shadow:0 0 0 1px var(--ref-green);
+}
+
+.field.has-tools input,
+.field.has-tools textarea {
+  padding-right:92px;
+}
+
+.field-tools {
+  right:10px;
+  bottom:40px;
+}
+
+.icon-btn {
+  width:34px;
+  height:34px;
+  border:1px solid var(--ref-green);
+  color:var(--ref-green-dark);
+  background:#fff;
+}
+
+.icon-btn:hover,
+.icon-btn:focus-visible {
+  border-color:var(--ref-green);
+  background:var(--ref-green);
+  color:#fff;
+}
+
+.file-name {
+  left:0;
+  bottom:10px;
+  color:#777;
+}
+
+.page-actions {
+  margin-top:4px;
+  padding:24px 0 0;
+  border-top:1px solid var(--ref-line);
+}
+
+.btn {
+  min-height:44px;
+  border:1px solid var(--ref-green);
+  border-radius:3px;
+  padding:10px 20px;
+  background:#fff;
+  color:var(--ref-black);
+  font-size:15px;
+  font-weight:400;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background:#eefbf6;
+}
+
+.btn.primary {
+  border-color:var(--ref-green);
+  background:var(--ref-green);
+  color:#fff;
+  font-weight:700;
+}
+
+.btn.primary:hover,
+.btn.primary:focus-visible {
+  border-color:var(--ref-green-dark);
+  background:var(--ref-green-dark);
+}
+
+.intro-page {
+  padding:20px 0 0;
+  gap:34px;
+}
+
+.intro-content {
+  min-height:auto;
+  grid-template-columns:minmax(0,1.15fr) minmax(290px,.7fr);
+  gap:clamp(40px,7vw,100px);
+  align-items:start;
+}
+
+.eyebrow {
+  margin:0 0 18px;
+  color:var(--ref-green);
+  font-size:13px;
+  letter-spacing:.08em;
+}
+
+.reference-brief-mark {
+  width:min(100%,560px);
+  margin:0 0 28px;
+}
+
+.reference-brief-mark img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.lead {
+  max-width:760px;
+  color:var(--ref-black);
+  font-size:clamp(17px,1.55vw,21px);
+  line-height:1.5;
+}
+
+.lead strong {
+  font-size:1.15em;
+}
+
+.intro-card {
+  border:0;
+  border-top:4px solid var(--ref-green);
+  border-bottom:1px solid var(--ref-line);
+  padding:20px 0 24px;
+  background:#fff;
+}
+
+.intro-card h2 {
+  margin-bottom:18px;
+  color:var(--ref-black);
+  font-size:20px;
+}
+
+.intro-card p {
+  margin:0;
+  padding:14px 0;
+  border-top:1px solid #ececec;
+  color:var(--ref-black);
+  font-size:14px;
+  line-height:1.45;
+}
+
+.intro-card p:first-of-type {
+  border-top:0;
+}
+
+.intro-actions {
+  justify-content:center !important;
+  border-top:1px solid var(--ref-line);
+  padding-top:24px;
+}
+
+.intro-actions .btn {
+  min-width:230px;
+}
+
+.important-upload {
+  padding:28px 0 32px;
+  border-top:1px solid var(--ref-line);
+}
+
+.upload-select-btn {
+  min-width:170px;
+  border:1px solid var(--ref-green);
+  background:#fff;
+  color:var(--ref-black);
+}
+
+.upload-select-btn:hover,
+.upload-select-btn:focus-visible {
+  background:#eefbf6;
+}
+
+.upload-file-name {
+  color:#777;
+}
+
+.success {
+  background:#fff;
+}
+
+.success-logo {
+  width:72px;
+}
+
+.success-main {
+  gap:24px;
+}
+
+.success-message {
+  position:relative;
+  display:grid;
+  justify-items:center;
+}
+
+.success-hand {
+  width:70px;
+  height:auto;
+  margin-bottom:24px;
+}
+
+.success h2 {
+  max-width:650px;
+  color:var(--ref-black);
+  font-size:clamp(24px,3vw,42px);
+  line-height:1.1;
+  letter-spacing:-.035em;
+}
+
+.success p {
+  color:#666;
+}
+
+.success-footnote {
+  color:#888;
+}
+
+.toast {
+  border-radius:3px;
+  background:var(--ref-black);
+}
+
+@media (max-width:860px) {
+  .topbar {
+    min-height:68px;
+    padding:12px 14px;
+  }
+
+  .top-actions {
+    gap:8px;
+  }
+
+  .download-btn {
+    max-width:180px;
+    font-size:10px;
+  }
+
+  .progress-shell {
+    padding:10px 14px;
+  }
+
+  .progress-step.active .progress-dot,
+  .progress-step.done .progress-dot {
+    background:var(--ref-green);
+    border-color:var(--ref-green);
+  }
+
+  .viewport {
+    padding:20px 14px 60px;
+  }
+
+  .intro-content {
+    grid-template-columns:1fr;
+    gap:34px;
+  }
+
+  .reference-brief-mark {
+    width:min(100%,430px);
+  }
+
+  .fields.base,
+  .fields.product,
+  .fields.positioning,
+  .fields.final {
+    grid-template-columns:1fr;
+  }
+
+  .span-2 {
+    grid-column:auto;
+  }
+
+  .field {
+    min-height:auto;
+    padding:22px 0 26px;
+  }
+
+  .field textarea {
+    min-height:120px;
+  }
+
+  .field-tools {
+    bottom:36px;
+  }
+
+  .section-title {
+    font-size:32px;
+  }
+}
+
+@media (max-width:520px) {
+  .topbar {
+    align-items:flex-start;
+  }
+
+  .brand-logo {
+    width:62px;
+  }
+
+  .download-btn {
+    max-width:150px;
+  }
+
+  .reference-brief-mark {
+    margin-bottom:20px;
+  }
+
+  .lead {
+    font-size:16px;
+  }
+
+  .page-actions {
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .page-actions > .btn,
+  .action-group,
+  .action-group .btn {
+    width:100%;
+  }
+}
+
+
+/* v15 */
+.creative-brief-title {
+  margin:0 0 28px;
+  color:var(--ref-black);
+  font-size:clamp(58px,8vw,108px);
+  line-height:.86;
+  letter-spacing:-.055em;
+  font-weight:700;
+}
+
+.placement-field {
+  justify-content:flex-start;
+}
+
+.placement-options {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:3px;
+}
+
+.placement-option {
+  position:relative;
+  margin:0 !important;
+  text-transform:none !important;
+  letter-spacing:0 !important;
+  cursor:pointer;
+}
+
+.placement-option input {
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+
+.placement-option span {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:42px;
+  padding:9px 16px;
+  border:1px solid var(--ref-line);
+  border-radius:4px;
+  background:#fff;
+  color:var(--ref-black);
+  font-size:14px;
+  font-weight:400;
+  line-height:1;
+  transition:border-color .15s ease, background .15s ease, color .15s ease;
+}
+
+.placement-option span::before {
+  content:"✓";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  margin-right:10px;
+  border:1px solid #cfd3d2;
+  border-radius:0;
+  background:#fff;
+  color:transparent;
+  font-size:28px;
+  line-height:1;
+  font-weight:400;
+  flex:0 0 34px;
+  box-sizing:border-box;
+}
+
+.placement-option:hover span {
+  border-color:var(--ref-green);
+}
+
+.placement-option input:focus-visible + span {
+  outline:2px solid var(--ref-green);
+  outline-offset:2px;
+}
+
+.placement-option input:checked + span {
+  border-color:var(--ref-green);
+  background:#eefbf6;
+  color:var(--ref-black);
+}
+
+.placement-option input:checked + span::before {
+  border-color:var(--ref-green);
+  background:#77ef6b;
+  color:#0b0b0b;
+}
+
+@media (max-width:860px) {
+  .creative-brief-title {
+    font-size:clamp(50px,16vw,82px);
+    margin-bottom:22px;
+  }
+
+  .placement-options {
+    gap:8px;
+  }
+
+  .placement-option span {
+    min-height:42px;
+    padding:8px 12px;
+    font-size:13px;
+  }
+
+  .placement-option span::before {
+    width:30px;
+    height:30px;
+    flex-basis:30px;
+    font-size:24px;
+    margin-right:8px;
+  }
+}
+
+
+/* v16 — start button always stays inside the first viewport */
+.intro-page {
+  position:relative;
+  padding-bottom:96px;
+}
+
+.intro-actions {
+  position:fixed;
+  left:50%;
+  bottom:max(18px, env(safe-area-inset-bottom));
+  z-index:60;
+  width:auto;
+  padding:0;
+  border-top:0;
+  background:transparent;
+  transform:translateX(-50%);
+}
+
+.intro-actions .btn {
+  min-width:230px;
+  box-shadow:0 6px 24px rgba(0,0,0,.10);
+}
+
+/* On shorter screens compact the welcome content so more of it is visible
+   before any scrolling, while the CTA remains visible at all times. */
+@media (max-height:820px) {
+  .viewport {
+    padding-top:18px;
+  }
+
+  .intro-page {
+    padding-top:8px;
+    gap:18px;
+  }
+
+  .intro-content {
+    gap:clamp(24px,5vw,64px);
+  }
+
+  .creative-brief-title {
+    font-size:clamp(48px,7vw,82px);
+    margin-bottom:18px;
+  }
+
+  .eyebrow {
+    margin-bottom:10px;
+  }
+
+  .lead {
+    font-size:clamp(14px,1.25vw,18px);
+    line-height:1.38;
+  }
+
+  .intro-card {
+    padding-top:14px;
+    padding-bottom:16px;
+  }
+
+  .intro-card h2 {
+    margin-bottom:10px;
+  }
+
+  .intro-card p {
+    padding:9px 0;
+    font-size:12px;
+    line-height:1.35;
+  }
+}
+
+@media (max-width:860px) {
+  .intro-page {
+    padding-bottom:88px;
+  }
+
+  .intro-actions {
+    bottom:max(12px, env(safe-area-inset-bottom));
+  }
+
+  .intro-actions .btn {
+    min-width:min(230px, calc(100vw - 28px));
+  }
+}
+
+@media (max-width:520px) {
+  .intro-actions {
+    width:calc(100vw - 28px);
+  }
+
+  .intro-actions .btn {
+    width:100%;
+    min-width:0;
+  }
+
+  .intro-page {
+    padding-bottom:92px;
+  }
+}
+
+@media (max-height:640px) {
+  .topbar {
+    min-height:58px;
+    padding-top:9px;
+    padding-bottom:9px;
+  }
+
+  .progress-shell {
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+
+  .viewport {
+    padding-top:10px;
+  }
+
+  .creative-brief-title {
+    font-size:clamp(42px,6vw,66px);
+    margin-bottom:12px;
+  }
+
+  .lead {
+    font-size:13px;
+    line-height:1.3;
+  }
+
+  .intro-card p {
+    padding:6px 0;
+    font-size:11px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -604,11 +1395,11 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
         <div class="intro-content">
           <div>
             <div class="eyebrow">2026 · Онлайн-форма</div>
-            <h1>Креативный<br />бриф</h1>
+            <h1 class="creative-brief-title">Креативный<br />бриф</h1>
             <div class="lead"><strong>Привет! На связи команда РБК.</strong><br /><br />Мы подготовили этот бриф, чтобы быстрее разобраться в запросе и предложить спецпроект, который эффективно сработает на цели вашего бизнеса. Пожалуйста, заполните бриф как можно подробнее. Чем больше контекста будет на старте, тем точнее мы поймём, какой результат для вас важен, и тем сильнее будет итоговое решение.</div>
           </div>
           <aside class="intro-card">
-            <h2>Комментарии:</h2>
+            <h2>Перед началом</h2>
             <p><strong>1.</strong> Заполнение займет 10–15 минут</p>
             <p><strong>2.</strong> Для удобства в отдельных полях можно прикреплять материалы или использовать голосовой ввод</p>
             <p><strong>3.</strong> По завершению бриф придет к нам на электронную почту и сохранится на вашем компьютере</p>
@@ -620,12 +1411,11 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
       <section class="page form-page" data-page="1">
         <div class="section-head"><span class="section-number">01</span><span class="section-title">База проекта</span></div>
         <div class="fields base">
-          <article class="field  has-tools" data-question>
+          <article class="field has-tools" data-question>
       <label for="brand">Бренд, компания</label>
       <div class="hint">Название, ссылка на сайт, соцсети</div>
       <textarea id="brand" name="brand"></textarea>
-      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="brandFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
-        <input class="file-input" id="brandFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
       <div class="file-name" aria-live="polite"></div>
     </article>
           <article class="field  has-tools" data-question>
@@ -643,12 +1433,17 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
       <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
       <div class="file-name" aria-live="polite"></div>
     </article>
-          <article class="field " data-question>
-      <label for="placement">Размещение проекта</label>
-      <div class="hint">Диджитал, телеканал, радио, соцсети, мероприятие, 360</div>
-      <input id="placement" name="placement" type="text" />
-      
-      <div class="file-name" aria-live="polite"></div>
+          <article class="field placement-field" data-question>
+      <label>Размещение проекта</label>
+      <div class="hint">Можно выбрать несколько вариантов</div>
+      <div class="placement-options" role="group" aria-label="Размещение проекта">
+        <label class="placement-option"><input type="checkbox" name="placement" value="Диджитал" /><span>Диджитал</span></label>
+        <label class="placement-option"><input type="checkbox" name="placement" value="Телеканал" /><span>Телеканал</span></label>
+        <label class="placement-option"><input type="checkbox" name="placement" value="Радио" /><span>Радио</span></label>
+        <label class="placement-option"><input type="checkbox" name="placement" value="Соцсети" /><span>Соцсети</span></label>
+        <label class="placement-option"><input type="checkbox" name="placement" value="Мероприятие" /><span>Мероприятие</span></label>
+        <label class="placement-option"><input type="checkbox" name="placement" value="360" /><span>360</span></label>
+      </div>
     </article>
           <article class="field " data-question>
       <label for="budget">Бюджет</label>
@@ -678,11 +1473,12 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
       <section class="page form-page" data-page="2">
         <div class="section-head"><span class="section-number">02</span><span class="section-title">Продукт</span></div>
         <div class="fields product">
-          <article class="field  has-tools" data-question>
+          <article class="field has-tools" data-question>
       <label for="productDetails">Детальнее про продукт</label>
       <div class="hint">УТП, чем выделяетесь на рынке</div>
       <textarea id="productDetails" name="productDetails"></textarea>
-      <div class="field-tools"><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
+      <div class="field-tools"><button class="icon-btn attach-btn" type="button" data-file="productDetailsFile" data-tooltip="Загрузите текст или презентацию" aria-label="Загрузите текст или презентацию"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5 12 20a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.3-8.3"></path></svg></button>
+        <input class="file-input" id="productDetailsFile" type="file" accept=".txt,.rtf,.doc,.docx,.pdf,.ppt,.pptx,.key" /><button class="icon-btn mic-btn" type="button" data-tooltip="Рассказать голосом" aria-label="Рассказать голосом"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"></path></svg></button></div>
       <div class="file-name" aria-live="polite"></div>
     </article>
           <article class="field  has-tools" data-question>
@@ -749,13 +1545,7 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
       
       <div class="file-name" aria-live="polite"></div>
     </article>
-          <article class="field " data-question>
-      <label for="decisionMaker">Кто принимает финальное решение и по какому критерию он скажет «да»?</label>
-      
-      <textarea id="decisionMaker" name="decisionMaker"></textarea>
-      
-      <div class="file-name" aria-live="polite"></div>
-    </article>
+          
           <article class="field  has-tools" data-question>
       <label for="notes">Важные уточнения</label>
       <div class="hint">Добавьте всё, что считаете нужным лично от вас</div>
@@ -784,7 +1574,7 @@ h1 { margin:0 0 18px; font-size:clamp(48px,7.2vw,94px); line-height:.88; letter-
   <a class="download-btn success-download" href="RBC_creative_brief.docx" download="РБК_Креативный_бриф.docx">Скачать Word-версию брифа</a>
   <div class="success-inner">
     <div class="success-main">
-      <div class="success-message"><h2>Ура, мы получили ваш бриф и скоро с вами свяжемся</h2><p>Ответы сохранены. Эту страницу можно закрыть.</p></div>
+      <div class="success-message"><img class="success-hand" src="hand.png" alt="" aria-hidden="true" /><h2>Ура, мы получили ваш бриф и скоро с вами свяжемся</h2><p>Ответы сохранены. Эту страницу можно закрыть.</p></div>
       <button class="btn primary success-return" id="returnToStart" type="button">Вернуться в начало</button>
     </div>
     <div class="success-footnote">Редакция оставляет за собой право отказать в размещении материала</div>
@@ -823,12 +1613,35 @@ function showPage(index){
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function saveDraft(){
-  try { localStorage.setItem('rbcCreativeBriefDraftV3',JSON.stringify(Object.fromEntries(new FormData(form).entries()))); } catch(e) {}
+  try {
+    const data={};
+    new FormData(form).forEach((value,key)=>{
+      if(key==='placement'){
+        if(!Array.isArray(data[key])) data[key]=[];
+        data[key].push(value);
+      } else {
+        data[key]=value;
+      }
+    });
+    localStorage.setItem('rbcCreativeBriefDraftV3',JSON.stringify(data));
+  } catch(e) {}
 }
 function loadDraft(){
-  let raw=null; try { raw=localStorage.getItem('rbcCreativeBriefDraftV3'); } catch(e) { return; }
+  let raw=null;
+  try { raw=localStorage.getItem('rbcCreativeBriefDraftV3'); } catch(e) { return; }
   if(!raw)return;
-  try{const data=JSON.parse(raw);Object.entries(data).forEach(([k,v])=>{if(form.elements[k])form.elements[k].value=v;});}catch(e){}
+  try{
+    const data=JSON.parse(raw);
+    Object.entries(data).forEach(([k,v])=>{
+      if(k==='placement' && Array.isArray(v)){
+        form.querySelectorAll('input[name="placement"]').forEach(input=>{
+          input.checked=v.includes(input.value);
+        });
+      } else if(form.elements[k]) {
+        form.elements[k].value=v;
+      }
+    });
+  }catch(e){}
 }
 function showToast(text){toast.textContent=text;toast.classList.add('show');clearTimeout(showToast.t);showToast.t=setTimeout(()=>toast.classList.remove('show'),1800);}
 
